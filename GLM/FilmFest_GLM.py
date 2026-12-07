@@ -102,9 +102,7 @@ class SequentialityGLM:
 
     
     def get_contrast_nii(self, fmri_glm, pm_column: str = 'Movie', weight: float = 1):
-
         z_map = fmri_glm.compute_contrast(pm_column, output_type='effect_size')
-
         return z_map
 
     def run_glm(self, map_name:str='Sequentiality_PM_z_map'):
