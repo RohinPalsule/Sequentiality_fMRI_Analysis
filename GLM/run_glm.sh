@@ -9,7 +9,7 @@
 #SBATCH --mail-type=END
 
 LINE_NUM=$SLURM_ARRAY_TASK_ID
-SUBJ=$(awk "NR==$LINE_NUM" /home/rapalsul/projects/LeeChen/glm_sublist.txt)
+SUBJ=$(awk "NR==$LINE_NUM" /home/rapalsul/projects/LeeChen/GLM/glm_sublist.txt)
 
 echo "Running glm"
 

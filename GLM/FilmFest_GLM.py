@@ -32,11 +32,11 @@ class SequentialityGLM:
         self.confound_filename_2 = os.path.join(bold_path,'LeeChenfMRIPrep',f'sub-{self.SUB_ID}','func',f'sub-{self.SUB_ID}_task-movie_run-02_desc-confounds_timeseries.tsv')
 
         # Events filenames
-        self.event_filename_1 = os.path.join('../sequentiality_events',f'filmfest_sequentiality_run-01_events.tsv')
-        self.event_filename_2 = os.path.join('../sequentiality_events',f'filmfest_sequentiality_run-02_events.tsv')
+        self.event_filename_1 = os.path.join('../sequentiality_events',f'filmfest_sequentiality_run-01_context_modulation_events.tsv')
+        self.event_filename_2 = os.path.join('../sequentiality_events',f'filmfest_sequentiality_run-02_context_modulation_events.tsv')
 
         # Creates a path for Localzier outputs
-        self.output_dir = Path.cwd() / "results" / "GLM"
+        self.output_dir = Path.cwd() / "results"
         self.output_dir.mkdir(exist_ok=True, parents=True)
 
         self.subject_cache_dir = Path.cwd() / "nilearn_cache"
@@ -111,9 +111,9 @@ class SequentialityGLM:
         fit_glm = self.fit_glm(glm)
         z_map = self.get_contrast_nii(fit_glm)
             
-        output_path = os.path.join(self.output_dir,"contrast_maps")
+        output_path = os.path.join(self.output_dir)
 
-        z_map.to_filename(os.path.join(output_path,f"{map_name}.nii.gz"))
+        z_map.to_filename(os.path.join(output_path,f"{map_name}_topic_sequentiality.nii.gz"))
 
 if __name__ == '__main__':
     sub_id = sys.argv[1]
